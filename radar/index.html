@@ -6,6 +6,15 @@
 <meta name="color-scheme" content="light">
 <title>Radar tin BTC: Nghiên AI × MEXC Foundation</title>
 <meta name="description" content="Tin Bitcoin mới nhất từ các page crypto tiếng Việt, AI đọc và giữ lại mỗi giờ. Giá BTC, MX từ MEXC.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Radar tin BTC: Nghiên AI × MEXC Foundation">
+<meta property="og:description" content="Tin Bitcoin mới nhất từ các page crypto tiếng Việt, AI đọc và giữ lại mỗi giờ.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://xhirsfejbfnailgaugxi.supabase.co" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   /* Theo design system Sodium: https://design.how/systems/sodium
@@ -245,6 +254,97 @@
     .prow{flex-wrap:wrap}.prow .ra{width:100%;padding-inline-start:36px}
     .toast{right:16px;bottom:16px}
   }
+  /* đợt cải tiến 25/12/2026 */
+  html{scrollbar-gutter:stable}
+  mark{background:var(--selected-strong);color:inherit}
+  .late{color:var(--warn-text)!important}
+  @keyframes tick{from{background:var(--selected-strong)}}
+  .tick{animation:tick .9s var(--ease-out)}
+  .seg button[disabled]{color:var(--text-disabled);cursor:default;background:none}
+  .seg button:focus-visible{outline-offset:-3px}
+  .btn[aria-pressed="true"]{background:var(--selected);border-color:var(--accent-edge);color:var(--text-1)}
+  .btn.ask{background:var(--warn-tint);color:var(--warn-text);border-color:currentColor}
+  .logo.xs,.av.xs{width:16px;height:16px}.av.xs{font-size:9px;line-height:1}
+  .logo{outline:1px solid var(--line-faint);outline-offset:-1px}
+  .day{display:flex;justify-content:space-between;gap:12px;font-weight:400}
+  #feed .day{position:sticky;top:0;z-index:2}
+  .item{scroll-margin:34px 0 0}
+  .item.read .h{color:var(--text-3)}
+  .item:active,.src:active{background:var(--pressed)}
+  .field input::-webkit-search-cancel-button{display:none}
+  .field .btn.ico{min-height:22px;width:22px;margin-inline-end:-4px}
+  .phead.mid{border-top:0}
+  .sk.s{height:40px;padding:14px 12px}.sk.s::after{display:none}
+  .sk.r{height:420px;padding:20px 12px;border:0}.sk.r::before{height:260px;width:100%}.sk.r::after{height:24px;width:70%}
+  .srcs{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
+  .desk>.news{border-inline-start:1px solid var(--line)}
+  .pulse{display:grid;grid-template-columns:repeat(30,1fr);height:72px;padding:12px var(--inset) 0;border-bottom:1px solid var(--line)}
+  .pulse>*{display:flex;align-items:flex-end;padding:0 1px;height:100%}
+  .pulse i{display:block;width:100%;background:#b9b4a7;min-height:4px}
+  .pulse .on i{background:var(--text-2)}
+  .pulse button:hover i,.pulse button:focus-visible i{background:var(--accent-edge)}
+  .pulse button:focus-visible{outline-offset:0}
+  .reader .in{display:flex;flex-direction:column;max-height:100vh;max-height:100dvh}
+  .reader .scroll{overflow:auto;flex:1 1 auto;min-height:0}
+  .media.wait .track{min-height:220px}
+  .track{align-items:flex-start;cursor:zoom-in}
+  .track img{height:auto;max-height:min(50vh,440px)}
+  .media .zoom{position:absolute;top:8px;right:8px}
+  .art .by{flex-wrap:nowrap;gap:12px;font:var(--body-sm)}
+  .art .by>div:not(.av){flex:1;min-width:0}
+  .art .by a{text-underline-offset:3px;overflow-wrap:anywhere}
+  .art .by p{font:var(--caption);color:var(--text-2)}
+  .art .by time{text-align:end;flex:none}
+  .art .text a{color:var(--accent-text);text-underline-offset:3px}
+  .big .art .text{font-size:18px;line-height:29px}.big .art h3{font-size:28px}
+  .rel{border-top:1px solid var(--line)}
+  .rel .src:last-child{border-bottom:0}
+  .empty .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+  .empty .acts:empty{display:none}
+  .drawer .toolbar{flex:none}
+  .seg.sm button[aria-pressed="true"]{background:var(--selected)}
+  .pulse span::after{content:"";width:100%;height:2px;background:var(--line)}
+  .toolbar label{min-width:0}.drawer .toolbar .field{flex:1 1 130px}.drawer .toolbar .sel{width:100%}
+  .pg .acts .ghost:first-child{margin-inline-start:-10px}
+  .cap{height:4px;background:var(--well);margin-top:12px}.cap i{display:block;height:100%;background:var(--text-2)}
+  #admRetry{margin-top:8px}.sec .field{margin-top:12px;min-height:32px}
+  .toast{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  dialog{margin:auto;padding:0;border:1px solid var(--line);background:var(--page);color:var(--text-1)}
+  dialog::backdrop{background:var(--scrim)}
+  .photo{width:min(1200px,94vw);max-height:94vh;overflow:hidden}
+  .photo img{width:100%;height:auto;max-height:calc(94vh - 40px);object-fit:contain;background:var(--well)}
+  .keys{width:min(360px,92vw)}
+  .keys dl>div{display:flex;gap:12px;padding:10px var(--inset);border-bottom:1px solid var(--line-faint);font:var(--body-sm)}
+  .keys dl>div:last-child{border:0}.keys dt{width:48px;font:var(--code)}
+  .fl{display:flex;gap:16px}.fl button{text-decoration:underline;text-underline-offset:3px}
+  @media (max-width:1240px){
+    .strip{grid-template-columns:repeat(6,1fr)}.strip .lead,.strip>div{grid-column:span 2}
+    .desk>.news{border-inline-start:0}
+  }
+  @media (max-width:1000px){.phead.lst{flex-wrap:wrap;gap:0 12px}.lst .seg{order:3;width:100%;margin-bottom:8px}.lst .seg button{flex:1;text-align:center}.lst .end{min-height:38px}}
+  @media (max-width:860px){
+    .reader .in{max-height:none}
+    .reader .phead{min-height:48px}.reader .phead .ico{width:44px;min-height:44px}.reader .phead .end{gap:0}
+    .reader .foot{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+    #keysBtn{display:none}
+    .toast{bottom:84px}
+    .art .text{max-width:none}
+  }
+  @media (max-width:640px){
+    .strip .lead{grid-column:1/-1}.strip>div{grid-column:span 2}.strip>div:nth-child(2),.strip>div:nth-child(3){grid-column:span 3}
+    .strip>div:last-child{grid-column:span 2}
+    .toolbar .field{flex:1 1 130px}.toolbar .only-narrow{flex:1 1 130px}
+    .drawer .phead .ico{width:44px;min-height:44px}.drawer .phead{min-height:48px}
+    .lst .end .ico{width:38px;min-height:38px}
+    .foot .btn{padding:0 8px}
+    #clearTop{min-height:36px}
+  }
+  @media (prefers-contrast:more){:root{--line:#8a8478;--line-faint:#a8a499;--text-2:#161512;--text-3:#33312c}}
+  @media (forced-colors:active){[aria-pressed="true"],[aria-current="true"]{outline:2px solid Highlight;outline-offset:-2px}}
+  @media print{
+    .bar,.top,.alert,.strip,.dots,.srcs,.news,.reader .phead,.foot,.rel,footer,.zoom,.pager,.drawer,.scrim,.toast{display:none!important}
+    .frame,.desk{display:block;border:0}.reader .in,.reader .scroll{position:static;max-height:none;overflow:visible}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -276,49 +376,55 @@
     <div><dt>Khối lượng 24h</dt><dd id="pVol">…</dd><dd class="sub">USDT, sàn MEXC</dd></div>
     <div><dt>MX/USDT</dt><dd id="pMx">…</dd><dd class="sub" id="pMxSub">&nbsp;</dd></div>
     <div><dt>AI đã đọc</dt><dd id="nRead">…</dd><dd class="sub">trong 7 ngày</dd></div>
-    <div><dt>Giữ lại</dt><dd id="nKept">…</dd><dd class="sub">trong 7 ngày</dd></div>
-    <div><dt>Quét lần cuối</dt><dd id="lastSync">…</dd><dd class="sub" id="nextSync">&nbsp;</dd></div>
+    <div><dt>Giữ lại</dt><dd id="nKept">…</dd><dd class="sub" id="nKeptSub">trong 7 ngày</dd></div>
+    <div><dt>Lần quét</dt><dd id="lastSync">…</dd><dd class="sub" id="nextSync">&nbsp;</dd></div>
   </dl>
   <div class="dots" aria-hidden="true"></div>
 
   <div class="frame desk">
     <section class="srcs" aria-labelledby="srcTitle">
       <div class="phead"><h2 id="srcTitle">Nguồn tin</h2><span class="meta" id="srcSum"></span></div>
-      <div id="srcRow" role="group" aria-label="Lọc tin theo page"></div>
+      <div id="srcRow" role="group" aria-label="Lọc tin theo page"><div class="sk s"></div><div class="sk s"></div><div class="sk s"></div></div>
+      <div class="phead mid"><h2>Nhịp tin</h2><span class="meta" id="pulseInfo">30 ngày</span></div>
+      <div class="pulse" id="pulse" role="group" aria-label="Số tin mỗi ngày trong 30 ngày"></div>
     </section>
 
     <section class="news" aria-labelledby="newsTitle">
-      <div class="phead"><h2 id="newsTitle">Tin Bitcoin</h2><span class="meta" id="newsMeta"></span>
-        <div class="end"><button class="btn ghost ico" id="refreshBtn" type="button" aria-label="Làm mới" title="Làm mới" data-testid="refresh"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9L13.5 5.7M13.5 2.2v3.5H10"/></svg><span class="pend" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></div>
+      <div class="phead lst"><h2 id="newsTitle">Tin Bitcoin</h2>
+        <div class="seg sm" id="views" role="group" aria-label="Danh sách"></div>
+        <div class="end"><button class="btn ghost ico" id="readAll" type="button" aria-label="Đánh dấu đã đọc hết" title="Đánh dấu đã đọc hết" disabled><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8.5l3 3 6-7M8 11.5l6.500-7"/></svg></button><button class="btn ghost ico" id="digest" type="button" aria-label="Chép cả bản tin" title="Chép cả bản tin" disabled><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.500 5.500h8v8h-8zM10.500 5.500v-3h-8v8h3"/></svg></button><button class="btn ghost ico" id="refreshBtn" type="button" aria-label="Làm mới" title="Làm mới" data-testid="refresh"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9L13.5 5.7M13.5 2.2v3.5H10"/></svg><span class="pend" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button></div>
       </div>
       <div class="toolbar">
         <div class="seg sm" id="kinds" role="group" aria-label="Loại tin"></div>
         <label class="field" for="q">
           <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
           <span class="sr">Tìm trong tin</span>
-          <input id="q" name="q" type="search" placeholder="Tìm trong tin" autocomplete="off" data-testid="search">
+          <input id="q" name="q" type="search" placeholder="Tìm trong tin" autocomplete="off" enterkeyhint="search" data-testid="search">
+          <button class="btn ghost ico" id="qClear" type="button" aria-label="Xóa ô tìm" hidden><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
         </label>
         <label class="only-narrow"><span class="sr">Lọc theo page</span><select class="sel" id="pageSel" name="page" data-testid="page-filter" style="width:100%"><option value="">Tất cả page</option></select></label>
+        <button class="btn ghost sm" id="clearTop" type="button" hidden>Xóa lọc</button>
       </div>
-      <div id="feed" aria-busy="true"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+      <div id="feed" aria-busy="true"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><noscript><div class="empty"><h3>Cần bật JavaScript để xem tin</h3></div></noscript></div>
     </section>
 
     <aside class="reader" id="reader" aria-labelledby="readerTitle"><div class="in">
       <div class="phead hd"><h2 id="readerTitle">Bài đang đọc</h2><span class="meta" id="readerPos"></span>
         <div class="end">
+          <button class="btn ghost ico" id="sizeBtn" type="button" aria-label="Chữ to" title="Chữ to" aria-pressed="false"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.500 13L6 3l4.500 10M3.200 9.500h5.600M11.500 6.500h4M13.500 4.500v4"/></svg></button>
           <button class="btn ghost ico" id="prevBtn" type="button" disabled aria-label="Tin trước" title="Tin trước"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg></button>
           <button class="btn ghost ico" id="nextBtn" type="button" disabled aria-label="Tin sau" title="Tin sau"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></button>
           <button class="btn ghost ico" id="readerClose" type="button" aria-label="Đóng bài"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
         </div>
       </div>
-      <div class="scroll" id="article"></div>
+      <div class="scroll" id="article"><div class="sk r"></div></div>
       <div class="foot" id="readerFoot" hidden></div>
     </div></aside>
   </div>
 
   <footer>
     <p>Thông tin tham khảo, không phải lời khuyến nghị tài chính.</p>
-    <p><a href="https://topic-watch-crypto.pages.dev/promo/#auto">Xem video demo</a></p>
+    <p class="fl"><button type="button" id="keysBtn">Phím tắt</button><button type="button" id="csvBtn">Tải CSV</button><a href="https://topic-watch-crypto.pages.dev/promo/#auto">Xem video demo</a></p>
   </footer>
 </main>
 
@@ -328,6 +434,10 @@
     <h2 id="drawerTitle">Page đang theo dõi</h2><span class="meta" id="drawerMeta"></span>
     <div class="end"><button class="btn sm" id="manageBtn" type="button" data-testid="manage-pages">Sửa danh sách</button>
     <button class="btn ghost ico" id="drawerClose" type="button" aria-label="Đóng" data-testid="close-pages"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div>
+  </div>
+  <div class="toolbar">
+    <label class="field" for="pgQ"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span class="sr">Tìm page</span><input id="pgQ" type="search" placeholder="Tìm page" autocomplete="off"></label>
+    <label><span class="sr">Sắp xếp page</span><select class="sel" id="pgSort"><option value="btc">Nhiều tin BTC</option><option value="fol">Nhiều người theo dõi</option><option value="day">Đăng nhiều nhất</option></select></label>
   </div>
   <div class="list" id="pageList"></div>
 </aside>
@@ -343,15 +453,17 @@
         <div class="topline">
           <p class="hint" id="admTop">Đang tải danh sách page…</p>
         </div>
+        <div class="cap" id="admBar" aria-hidden="true" hidden><i></i></div>
         <p class="notice" id="admNotice"></p>
+        <button class="btn sm" id="admRetry" type="button" hidden>Thử lại</button>
       </section>
 
       <section class="sec" aria-labelledby="addTitle">
         <h3 id="addTitle">Thêm page bằng link</h3>
-        <p class="hint">Dán link page Facebook, ví dụ https://www.facebook.com/tenpage. Thêm bằng link không tốn tiền.</p>
+        <p class="hint">Dán link page Facebook, không tốn tiền.</p>
         <form class="frow" id="addForm">
           <label class="sr" for="addIn">Link page Facebook</label>
-          <input class="txt" id="addIn" type="url" inputmode="url" placeholder="https://www.facebook.com/…" required data-testid="add-url">
+          <input class="txt" id="addIn" type="text" inputmode="url" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="https://www.facebook.com/…" required data-testid="add-url">
           <button class="btn primary" id="addBtn" type="submit" data-testid="add-page">Thêm</button>
         </form>
         <p class="msg" id="addMsg" role="status"></p>
@@ -382,6 +494,7 @@
       <section class="sec" aria-labelledby="onTitle">
         <h3 id="onTitle">Page đang theo dõi</h3>
         <p class="hint">Ngừng theo dõi: radar thôi đọc page đó và ẩn tin cũ của page. Theo dõi lại thì tin hiện lại.</p>
+        <label class="field" for="onQ"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span class="sr">Tìm page đang theo dõi</span><input id="onQ" type="search" placeholder="Tìm page" autocomplete="off"></label>
         <div class="sublist" id="onList" data-empty="Chưa theo dõi page nào."></div>
       </section>
 
@@ -392,6 +505,18 @@
     </div>
   </div>
 </aside>
+
+<dialog id="photo" class="photo" aria-label="Ảnh của bài">
+  <div class="phead"><h2>Ảnh</h2><span class="meta" id="photoCnt"></span><div class="end">
+    <button class="btn ghost ico" id="photoPrev" type="button" aria-label="Ảnh trước"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+    <button class="btn ghost ico" id="photoNext" type="button" aria-label="Ảnh sau"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+    <button class="btn ghost ico" data-close type="button" aria-label="Đóng ảnh"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div></div>
+  <img id="photoImg" alt="" referrerpolicy="no-referrer">
+</dialog>
+<dialog id="keys" class="keys" aria-labelledby="keysTitle">
+  <div class="phead"><h2 id="keysTitle">Phím tắt</h2><div class="end"><button class="btn ghost ico" data-close type="button" aria-label="Đóng"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div></div>
+  <dl><div><dt>J K</dt><dd>Tin sau, tin trước</dd></div><div><dt>/</dt><dd>Tìm</dd></div><div><dt>O</dt><dd>Mở bài gốc</dd></div><div><dt>C</dt><dd>Chép tin</dd></div><div><dt>S</dt><dd>Lưu tin</dd></div><div><dt>R</dt><dd>Làm mới</dd></div><div><dt>?</dt><dd>Bảng này</dd></div></dl>
+</dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -422,16 +547,43 @@
   const fmtBig = x => !isFinite(x) ? '?' : x >= 1e9 ? `${nf(1, 2).format(x / 1e9)} tỷ` : x >= 1e6 ? `${nf(0, 0).format(x / 1e6)} triệu` : nf(0, 0).format(x);
   const pct = r => { if (r == null || !isFinite(r)) return ''; const v = r * 100; return `<span class="${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : '−'}${nf(2, 2).format(Math.abs(v))}%</span>`; };
 
+  // Bộ nhớ trình duyệt có thể bị chặn (chế độ ẩn danh): khi đó trang vẫn chạy, chỉ không nhớ.
+  const store = {
+    get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* không lưu được: bỏ qua */ } }
+  };
+  const smooth = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
+  const link = u => /^https?:\/\//i.test(String(u || '')) ? String(u) : '#';
+  // Bỏ dấu từng ký tự, giữ nguyên độ dài chuỗi để tô đúng chỗ.
+  const nfc = s => String(s ?? '').normalize('NFC');
+  const fold = s => Array.from({ length: s.length }, (_, i) => { const c = s[i], b = c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace('đ', 'd').replace('Đ', 'D').toLowerCase(); return b.length === 1 ? b : c; }).join('');
+  const words = () => nfc(state.q).toLowerCase().split(/\s+/).filter(Boolean);
+  // Gõ có dấu thì tìm đúng dấu; gõ không dấu thì tìm cả hai.
+  const findIn = (s, w) => (fold(w) === w ? fold(s) : s.toLowerCase());
+  function hl(s) {
+    s = nfc(s); const ws = words(); if (!ws.length) return esc(s);
+    const on = new Uint8Array(s.length);
+    for (const w of ws) { const h = findIn(s, w); for (let i = h.indexOf(w); i >= 0; i = h.indexOf(w, i + w.length)) on.fill(1, i, i + w.length); }
+    let out = '';
+    for (let i = 0; i < s.length;) { let j = i; while (j < s.length && on[j] === on[i]) j++; const t = esc(s.slice(i, j)); out += on[i] ? `<mark>${t}</mark>` : t; i = j; }
+    return out;
+  }
+  const rich = s => nfc(s).split(/(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)…])/g).map((p, i) => i % 2 ? `<a href="${esc(p)}" target="_blank" rel="noopener">${esc(p)}</a>` : hl(p)).join('');
+  const noEmoji = s => String(s || '').replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\u{1F3FB}-\u{1F3FF}\uFE0F\u200D]/gu, '').replace(/[ \t]{2,}/g, ' ').trim();
+  const shortName = s => String(s || 'Page').split(/\s+[-|–]\s+/)[0];
   // Page thêm bằng link chưa có tên cho tới lần quét đầu: tạm hiện tên trong link.
   const slugOf = u => { const m = String(u || '').match(/facebook\.com\/(?:profile\.php\?id=(\d+)|([^/?#]+))/i); return m ? (m[2] ? decodeURIComponent(m[2]) : `Page ${m[1]}`) : 'Page'; };
   const nameOf = p => p.page_name || slugOf(p.page_url);
-  const state = { items: [], pages: [], prices: {}, stats: null, kind: '', page: '', q: '', range: 7, loaded: false, pendingNew: [], sel: '' };
+  const state = { items: [], pages: [], prices: {}, stats: null, kind: '', page: '', q: '', range: 7, loaded: false, sel: '', view: '', link: '', want: '', at: 0 };
+  const TITLE = document.title;
   const seenKey = 'radar-btc-seen';
-  const lastSeen = Number(localStorage.getItem(seenKey) || 0);
+  const lastSeen = Number(store.get(seenKey, 0)) || 0;
 
   // URL giữ bộ lọc, để gửi link cho người khác thấy đúng như mình thấy.
   const url = new URL(location.href);
-  state.kind = url.searchParams.get('kind') || '';
+  state.kind = KINDS.some(k => k[0] === url.searchParams.get('kind')) ? url.searchParams.get('kind') : '';
+  state.view = ['unread', 'saved'].includes(url.searchParams.get('view')) ? url.searchParams.get('view') : '';
+  state.want = state.link = url.searchParams.get('tin') || '';
   state.page = url.searchParams.get('page') || '';
   state.q = url.searchParams.get('q') || '';
   const r0 = Number(url.searchParams.get('range'));
@@ -440,8 +592,8 @@
 
   function saveUrl() {
     const u = new URL(location.href);
-    for (const [k, v] of [['kind', state.kind], ['page', state.page], ['q', state.q], ['range', state.range === 7 ? '' : state.range]]) v ? u.searchParams.set(k, v) : u.searchParams.delete(k);
-    history.replaceState(null, '', u);
+    for (const [k, v] of [['kind', state.kind], ['page', state.page], ['q', state.q], ['view', state.view], ['tin', state.link], ['range', state.range === 7 ? '' : state.range]]) v ? u.searchParams.set(k, v) : u.searchParams.delete(k);
+    history.replaceState(history.state, '', u);
   }
 
   const get = (path, opt = {}) => fetch(`${SB}${path}`, { ...opt, headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, ...(opt.headers || {}) }, signal: AbortSignal.timeout(20000) })
@@ -459,49 +611,79 @@
     return { items, prices: Object.fromEntries(prices.map(p => [p.symbol, p])), stats, pages };
   }
 
+  const read = new Set(store.get('radar-btc-read', []));
+  const saved = new Map(store.get('radar-btc-saved', []).map(it => [it.post_id, it]));
+  const kept = new Set();
+  function markRead(ids) {
+    ids.forEach(id => { if (!read.has(id)) { read.add(id); if (state.view === 'unread') kept.add(id); } });
+    store.set('radar-btc-read', [...read].slice(-600));
+  }
+  // Tin đã lưu giữ cả nội dung, nên vẫn đọc được khi tin quá 30 ngày.
+  const pool = () => state.view === 'saved' ? [...saved.values()].sort((a, b) => Date.parse(b.posted_at) - Date.parse(a.posted_at)) : state.items;
   function inRange(it) { return it.posted_at && Date.parse(it.posted_at) >= Date.now() - state.range * 864e5; }
   function matches(it, skip) {
-    if (!inRange(it)) return false;
+    if (state.view !== 'saved' && !inRange(it)) return false;
+    if (skip !== 'view' && state.view === 'unread' && read.has(it.post_id) && !kept.has(it.post_id)) return false;
     if (skip !== 'kind' && state.kind && it.kind !== state.kind) return false;
     if (state.page && keyOf(it.page_url) !== keyOf(state.page)) return false;
     if (state.q) {
-      const hay = `${it.headline || ''} ${it.text || ''} ${it.page_name || ''}`.toLowerCase();
-      if (!state.q.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w))) return false;
+      const hay = nfc(`${it.headline || ''} ${it.text || ''} ${it.page_name || ''}`);
+      if (!words().every(w => findIn(hay, w).includes(w))) return false;
     }
     return true;
   }
 
+  function put(id, html) {
+    const el = $(id), old = el.textContent; el.innerHTML = html;
+    if (state.loaded && old && !/^[…\s]*$/.test(old) && old !== el.textContent) { el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
+  }
+  const HOUR = 36e5;
   function renderPrices() {
     const b = state.prices.BTCUSDT, m = state.prices.MXUSDT;
     if (b) {
-      const at = new Date(b.at);
-      $('pBtc').textContent = fmtPrice(Number(b.last_price));
-      $('pBtcSub').innerHTML = `${pct(Number(b.change_pct) / 100)} trong 24 giờ, giá lúc ${hm(at)} ${dm(at)}`;
-      $('pVol').textContent = fmtBig(Number(b.quote_volume));
+      const at = new Date(b.at), p = Number(b.last_price), c = Number(b.change_pct), diff = p - p / (1 + c / 100), old = Date.now() - at > 2 * HOUR;
+      put('pBtc', fmtPrice(p));
+      $('pBtcSub').innerHTML = `${pct(c / 100)} <span class="${diff >= 0 ? 'up' : 'down'}">${diff >= 0 ? '+' : '−'}${fmtPrice(Math.abs(diff))}</span> trong 24 giờ, <span${old ? ' class="late"' : ''}>${old ? 'giá cũ lúc' : 'lúc'} ${hm(at)}${dm(at) === dm(new Date()) ? '' : ` ${dm(at)}`}</span>`;
+      put('pVol', fmtBig(Number(b.quote_volume)));
     }
-    if (m) { $('pMx').textContent = fmtPrice(Number(m.last_price)); $('pMxSub').innerHTML = `${pct(Number(m.change_pct) / 100)} trong 24 giờ`; }
+    if (m) { put('pMx', nf(2, 4).format(Number(m.last_price))); $('pMxSub').innerHTML = `${pct(Number(m.change_pct) / 100)} 24 giờ`; }
   }
 
   const RANGE = { 1: '24 giờ', 3: '3 ngày', 7: '7 ngày', 30: '30 ngày' };
+  const filtered = () => !!(state.kind || state.page || state.q);
   function renderSummary() {
     document.querySelectorAll('#range button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.range) === state.range)));
     if (!state.loaded) return;
-    const s = state.stats || {}, n = visible().length;
-    $('title').textContent = `${n} tin Bitcoin trong ${RANGE[state.range]}`;
-    $('nRead').textContent = `${nf(0, 0).format(s.posts_read_7d || 0)} bài`;
-    $('nKept').textContent = `${nf(0, 0).format(s.kept_7d ?? state.items.filter(i => Date.parse(i.posted_at) >= Date.now() - 7 * 864e5).length)} tin`;
-    if (s.last_sync) {
-      const last = new Date(s.last_sync), next = new Date(); next.setMinutes(0, 0, 0); next.setHours(next.getHours() + 1);
-      $('lastSync').textContent = `${hm(last)} ${dm(last)}`;
-      $('nextSync').textContent = `lần sau ${hm(next)}`;
-    }
+    const s = state.stats || {}, n = visible().length, pg = state.page && pageOf(state.page);
+    const what = state.view === 'saved' ? 'tin đã lưu' : state.view === 'unread' ? 'tin chưa đọc' : state.q ? `tin có “${state.q}”` : pg ? `tin từ ${shortName(nameOf(pg))}` : 'tin Bitcoin';
+    $('title').textContent = `${n} ${what}${state.view === 'saved' ? '' : ` trong ${RANGE[state.range]}`}`;
+    $('clearTop').hidden = !filtered();
+    const readN = s.posts_read_7d || 0, keptN = s.kept_7d ?? state.items.filter(i => Date.parse(i.posted_at) >= Date.now() - 7 * 864e5).length;
+    $('nRead').textContent = `${nf(0, 0).format(readN)} bài`;
+    $('nKept').textContent = `${nf(0, 0).format(keptN)} tin`;
+    $('nKeptSub').textContent = readN ? `${nf(0, 1).format(keptN / readN * 100)}% số bài` : 'trong 7 ngày';
+    renderSync();
+  }
+  function renderSync() {
+    const s = state.stats || {}; if (!s.last_sync) return;
+    const last = new Date(s.last_sync), next = new Date(); next.setMinutes(0, 0, 0); next.setHours(next.getHours() + 1);
+    const late = Date.now() - last > 2 * HOUR;
+    $('lastSync').textContent = `${hm(last)} ${dm(last)}`;
+    $('nextSync').textContent = late ? 'quét chậm' : `còn ${Math.max(1, Math.round((next - Date.now()) / 6e4))} phút`;
+    $('nextSync').classList.toggle('late', late);
+    $('nextSync').title = `Lần quét sau: ${hm(next)}`;
   }
 
   function renderKinds() {
     if (!state.loaded) return;
-    const base = state.items.filter(it => matches(it, 'kind'));
-    const btn = (k, label, n) => `<button type="button" data-kind="${esc(k)}" aria-pressed="${state.kind === k}" data-testid="kind-${esc(k || 'all')}">${esc(label)}<span>${n}</span></button>`;
+    const all = pool(), base = all.filter(it => matches(it, 'kind'));
+    const btn = (k, label, n) => `<button type="button" data-kind="${esc(k)}" aria-pressed="${state.kind === k}"${n || state.kind === k || !k ? '' : ' disabled'} data-testid="kind-${esc(k || 'all')}">${esc(label)}<span>${n}</span></button>`;
     $('kinds').innerHTML = btn('', 'Tất cả', base.length) + KINDS.map(([k, l]) => btn(k, l, base.filter(it => it.kind === k).length)).join('');
+    const un = state.items.filter(it => matches(state.view === 'saved' ? {} : it, 'view') && !read.has(it.post_id)).length;
+    const inR = state.items.filter(inRange), cnt = { '': inR.length, unread: state.view === 'saved' ? inR.filter(it => !read.has(it.post_id)).length : un, saved: saved.size };
+    if (state.view !== 'saved') cnt[''] = state.items.filter(it => matches(it, 'view')).length;
+    $('views').innerHTML = [['', 'Mọi tin'], ['unread', 'Chưa đọc'], ['saved', 'Đã lưu']].map(([v, l]) => `<button type="button" data-view="${v}" aria-pressed="${state.view === v}" data-testid="view-${v || 'all'}">${l}<span>${cnt[v]}</span></button>`).join('');
+    $('readAll').disabled = !cnt.unread; $('digest').disabled = !visible().length;
   }
 
   function renderPageSelect() {
@@ -528,63 +710,89 @@
     return t.slice(at + h.length).replace(/^[\s.!?…:;,–-]+/, '');
   }
 
-  const visible = () => state.items.filter(it => matches(it));
+  const visible = () => pool().filter(it => matches(it));
   const headOf = it => it.headline || (it.text || '').slice(0, 90);
   const kindOf = it => (KINDS.find(k => k[0] === it.kind) || [null, 'Tin'])[1];
-  const isNew = it => lastSeen && Date.parse(it.posted_at) > lastSeen;
+  const isNew = it => lastSeen && Date.parse(it.posted_at) > lastSeen && !read.has(it.post_id);
   const dayf = new Intl.DateTimeFormat('vi-VN', { timeZone: TZ, weekday: 'long' });
-  const dayOf = d => { const w = dayf.format(d); return `${w[0].toUpperCase()}${w.slice(1)}, ${dm(d)}`; };
+  const fullf = new Intl.DateTimeFormat('vi-VN', { timeZone: TZ, dateStyle: 'full', timeStyle: 'short' });
+  const dayOf = d => {
+    const k = dm(d), w = dayf.format(d);
+    const name = k === dm(new Date()) ? 'Hôm nay' : k === dm(new Date(Date.now() - 864e5)) ? 'Hôm qua' : `${w[0].toUpperCase()}${w.slice(1)}`;
+    return `${name}, ${k}`;
+  };
 
   function renderFeed() {
     if (!state.loaded) return;
     const shown = visible(), feed = $('feed');
+    const held = document.activeElement && document.activeElement.closest('#feed .item')?.dataset.id;
     feed.setAttribute('aria-busy', 'false');
-    $('newsMeta').textContent = `${shown.length} tin`;
     if (!shown.some(it => it.post_id === state.sel)) state.sel = shown[0] ? shown[0].post_id : '';
     if (!shown.length) {
-      const filtered = state.kind || state.page || state.q;
-      feed.innerHTML = `<div class="empty"><h3>${filtered ? 'Không có tin nào khớp bộ lọc' : `Chưa có tin trong ${RANGE[state.range]}`}</h3>
-        <p>${filtered ? 'Bỏ bớt bộ lọc hoặc chọn khoảng dài hơn.' : 'AI quét lại mỗi giờ.'}</p>
-        ${filtered ? '<button class="btn" type="button" id="clearBtn" data-testid="clear-filters">Xóa bộ lọc</button>' : state.range < 30 ? '<button class="btn" type="button" id="moreBtn">Xem 30 ngày</button>' : ''}</div>`;
+      const r = state.range; state.range = 30; const more = r < 30 && state.view !== 'saved' ? visible().length : 0; state.range = r;
+      const f = filtered();
+      const t = f ? 'Không có tin nào khớp' : state.view === 'saved' ? 'Chưa lưu tin nào' : state.view === 'unread' ? 'Đã đọc hết' : `Chưa có tin trong ${RANGE[r]}`;
+      feed.innerHTML = `<div class="empty"><h3>${t}</h3><div class="acts">${more ? `<button class="btn" type="button" id="moreBtn">Xem ${more} tin trong 30 ngày</button>` : ''}${f ? '<button class="btn" type="button" id="clearBtn" data-testid="clear-filters">Xóa bộ lọc</button>' : state.view ? '<button class="btn" type="button" id="allBtn">Xem mọi tin</button>' : ''}</div></div>`;
     } else {
+      const per = {}; shown.forEach(it => { const k = dm(new Date(it.posted_at)); per[k] = (per[k] || 0) + 1; });
       let day = '';
-      feed.innerHTML = shown.map(it => {
-        const d = new Date(it.posted_at), dd = dayOf(d), img = slidesOf(it)[0];
-        const h = dd === day ? '' : `<h3 class="day">${dd}</h3>`; day = dd;
-        return `${h}<button class="item" type="button" data-id="${esc(it.post_id)}" aria-current="${it.post_id === state.sel}" data-testid="news-item">
-          <time datetime="${esc(it.posted_at)}">${hm(d)}</time><span class="h">${esc(headOf(it))}</span>
-          <span class="m"><span class="tag">${esc(kindOf(it))}</span>${isNew(it) ? '<span class="tag out">Mới</span>' : ''}<span class="p">${esc(it.page_name || 'Page')}</span></span>
-          ${img ? `<img class="th" src="${esc(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</button>`;
+      feed.innerHTML = shown.map((it, i) => {
+        const d = new Date(it.posted_at), k = dm(d), img = slidesOf(it)[0], pg = pageOf(it.page_url) || {}, rd = read.has(it.post_id);
+        const h = k === day ? '' : `<h3 class="day" data-day="${k}">${dayOf(d)}<span>${per[k]} tin</span></h3>`; day = k;
+        return `${h}<button class="item${rd ? ' read' : ''}" type="button" data-id="${esc(it.post_id)}" aria-current="${it.post_id === state.sel}" data-testid="news-item">
+          <time datetime="${esc(it.posted_at)}" title="${fullf.format(d)}">${hm(d)}</time><span class="h">${hl(headOf(it))}${rd ? '<span class="sr"> (đã đọc)</span>' : ''}</span>
+          <span class="m"><span class="tag">${esc(kindOf(it))}</span>${isNew(it) ? '<span class="tag out">Mới</span>' : ''}${saved.has(it.post_id) && state.view !== 'saved' ? '<span class="tag out">Đã lưu</span>' : ''}${avatar(it.page_name, pg.logo_url, 'xs')}<span class="p">${hl(it.page_name || 'Page')}</span></span>
+          ${img ? `<img class="th" src="${esc(img)}" alt="" loading="${i < 5 ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer">` : ''}</button>`;
       }).join('');
+      if (held) document.querySelector(`#feed .item[data-id="${CSS.escape(held)}"]`)?.focus({ preventScroll: true });
     }
     renderReader();
   }
 
   let readerId = null;
+  const EMPTY_READER = '<div class="empty"><h3>Chọn một tin để đọc</h3></div>';
   function renderReader() {
     const shown = visible(), i = shown.findIndex(it => it.post_id === state.sel), it = shown[i];
     $('readerPos').textContent = it ? `${i + 1}/${shown.length}` : '';
     $('prevBtn').disabled = i <= 0; $('nextBtn').disabled = i < 0 || i >= shown.length - 1;
     $('readerFoot').hidden = !it;
-    if (!it) { readerId = null; $('article').innerHTML = '<div class="empty"><p>Chọn một tin để đọc.</p></div>'; return; }
-    if (readerId === it.post_id) return;
-    readerId = it.post_id;
+    if (!it) { readerId = null; $('article').innerHTML = EMPTY_READER; return; }
+    const key = `${it.post_id}|${state.q}|${it.text || ''}|${(it.images || []).length}`;
+    if (readerId === key) return;
+    readerId = key;
     const d = new Date(it.posted_at), body = bodyText(it), slides = slidesOf(it), head = esc(headOf(it)), pg = pageOf(it.page_url) || {};
-    $('article').innerHTML = `${slides.length ? `<div class="media"><div class="track">${slides.map((s, j) => `<img src="${esc(s)}" alt="${j ? `Ảnh ${j + 1} của bài` : `Ảnh bài: ${head}`}" decoding="async" referrerpolicy="no-referrer">`).join('')}</div>
+    const cut = /…\s*$/.test(body), about = [pg.category_vi || pg.category, fol(pg.followers)].filter(Boolean).join(', ');
+    const rel = state.items.filter(x => x.post_id !== it.post_id && keyOf(x.page_url) === keyOf(it.page_url)).slice(0, 3);
+    $('article').innerHTML = `${slides.length ? `<div class="media wait"><div class="track">${slides.map((s, j) => `<img src="${esc(s)}" alt="${j ? `Ảnh ${j + 1} của bài` : `Ảnh bài: ${head}`}" decoding="async" ${j ? 'loading="lazy"' : 'fetchpriority="high"'} referrerpolicy="no-referrer">`).join('')}</div>
+        <button class="btn ico zoom" type="button" aria-label="Phóng to ảnh" title="Phóng to ảnh"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></svg></button>
         <div class="pager"${slides.length > 1 ? '' : ' hidden'}><button class="btn ghost ico prev" type="button" aria-label="Ảnh trước"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button><span class="meta cnt"></span><button class="btn ghost ico next" type="button" aria-label="Ảnh sau"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div></div>` : ''}
-      <article class="art"><h3>${head}</h3>
-        <div class="by">${avatar(it.page_name, pg.logo_url)}<a class="hint" href="${esc(it.page_url || '#')}" target="_blank" rel="noopener">${esc(it.page_name || 'Page')}</a><time class="meta" datetime="${esc(it.posted_at)}">${hm(d)} ${dm(d)}, ${ago(d)}</time></div>
-        ${body ? `<p class="text">${esc(body)}</p>` : ''}</article>`;
+      <article class="art"><h3>${hl(headOf(it))}</h3>
+        <div class="by">${avatar(it.page_name, pg.logo_url, 'lg')}<div><a href="${esc(link(it.page_url))}" target="_blank" rel="noopener">${esc(it.page_name || 'Page')}</a>${about ? `<p>${esc(about)}</p>` : ''}</div><time class="meta" datetime="${esc(it.posted_at)}" title="${fullf.format(d)}">${hm(d)} ${dm(d)}<br><span class="ago">${ago(d)}</span></time></div>
+        ${body ? `<p class="text">${rich(body)}${cut ? ` <a href="${esc(link(it.post_url))}" target="_blank" rel="noopener">Đọc tiếp</a>` : ''}</p>` : ''}</article>
+      ${rel.length ? `<section class="rel" aria-label="Tin khác từ page này"><h4 class="day">Cùng nguồn</h4>${rel.map(x => `<button class="src" type="button" data-rel="${esc(x.post_id)}"><span class="n">${esc(headOf(x))}</span><span class="meta">${dm(new Date(x.posted_at))}</span></button>`).join('')}</section>` : ''}`;
     $('article').scrollTop = 0;
-    $('readerFoot').innerHTML = `<a class="btn primary" href="${esc(it.post_url || '#')}" target="_blank" rel="noopener" data-testid="open-post">Mở bài gốc</a><button class="btn" type="button" data-copy="${esc(it.post_url || '')}" data-testid="copy-link">Chép link</button>`;
+    const share = navigator.share && matchMedia('(pointer:coarse)').matches;
+    $('readerFoot').innerHTML = `<a class="btn primary" href="${esc(link(it.post_url))}" target="_blank" rel="noopener" data-testid="open-post">Mở bài gốc</a>${share ? '<button class="btn" type="button" data-share>Chia sẻ</button>' : '<button class="btn" type="button" data-copy data-testid="copy-link">Chép tin</button>'}<button class="btn" type="button" data-save aria-pressed="${saved.has(it.post_id)}" data-testid="save-post">${saved.has(it.post_id) ? 'Bỏ lưu' : 'Lưu'}</button>`;
     const m = $('article').querySelector('.media'); if (m) wireCarousel(m);
+    // Tải trước ảnh của tin kế tiếp để chuyển tin là có ảnh ngay.
+    const nx = shown[i + 1] && slidesOf(shown[i + 1])[0];
+    if (nx) { const im = new Image(); im.referrerPolicy = 'no-referrer'; im.src = nx; }
   }
+  const current = () => visible().find(it => it.post_id === state.sel);
+  const asText = it => `${headOf(it)}\n${it.page_name || 'Page'}, ${dm(new Date(it.posted_at))}\n${it.post_url || ''}`;
 
+  function paintRow(id) {
+    const b = document.querySelector(`#feed .item[data-id="${CSS.escape(id)}"]`);
+    if (b && read.has(id)) { b.classList.add('read'); if (!b.querySelector('.h .sr')) b.querySelector('.h').insertAdjacentHTML('beforeend', '<span class="sr"> (đã đọc)</span>'); }
+  }
+  // Người đọc chủ động mở một tin: đánh dấu đã đọc và ghi vào link để gửi được cho người khác.
   function select(id, focus) {
-    state.sel = id;
+    const was = state.sel; state.sel = id; state.link = id;
+    markRead([was, id].filter(Boolean)); [was, id].forEach(paintRow);
+    saveUrl(); renderKinds();
     document.querySelectorAll('#feed .item').forEach(b => {
       const on = b.dataset.id === id; b.setAttribute('aria-current', String(on));
-      if (on && focus) { b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest' }); }
+      if (on) { if (focus) b.focus({ preventScroll: true }); if (!narrow.matches) b.scrollIntoView({ block: 'nearest' }); }
     });
     renderReader();
   }
@@ -592,24 +800,58 @@
     const shown = visible(), it = shown[shown.findIndex(x => x.post_id === state.sel) + n];
     if (it) select(it.post_id, focus);
   }
+  // Mở một tin có thể đang nằm ngoài bộ lọc.
+  function reveal(id) {
+    const it = state.items.find(x => x.post_id === id); if (!it) return false;
+    if (!matches(it)) { Object.assign(state, { kind: '', page: '', q: '', view: '' }); $('q').value = ''; if (!inRange(it)) state.range = 30; state.sel = id; renderAll(); }
+    select(id); return true;
+  }
 
   function wireCarousel(media) {
     const track = media.querySelector('.track'), prev = media.querySelector('.prev'), next = media.querySelector('.next');
+    const at = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
     const update = () => {
-      const n = track.children.length, i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      const n = track.children.length, i = at();
       media.querySelector('.cnt').textContent = `${i + 1}/${n}`;
       prev.disabled = i <= 0; next.disabled = i >= n - 1; media.querySelector('.pager').hidden = n < 2;
     };
     track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
-    prev.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' }));
-    next.addEventListener('click', () => track.scrollBy({ left: track.clientWidth, behavior: 'smooth' }));
+    prev.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth, behavior: smooth() }));
+    next.addEventListener('click', () => track.scrollBy({ left: track.clientWidth, behavior: smooth() }));
+    const open = () => openPhoto([...track.children].map(x => x.src), at());
+    media.querySelector('.zoom').addEventListener('click', open); track.addEventListener('click', open);
+    const ready = () => media.classList.remove('wait');
     // Ảnh hỏng (link Facebook hết hạn): bỏ ảnh đó; hết ảnh thì bỏ cả khung ảnh.
-    track.querySelectorAll('img').forEach(img => img.addEventListener('error', () => { img.remove(); track.children.length ? update() : media.remove(); }, { once: true }));
+    track.querySelectorAll('img').forEach(img => {
+      if (img.complete && img.naturalWidth) ready(); else img.addEventListener('load', ready, { once: true });
+      img.addEventListener('error', () => { img.remove(); track.children.length ? update() : media.remove(); }, { once: true });
+    });
     update();
   }
 
+  // Xem ảnh lớn
+  const photo = { list: [], i: 0 };
+  function openPhoto(list, i) { if (!list.length) return; photo.list = list; photo.i = i; paintPhoto(); $('photo').showModal(); }
+  function paintPhoto() {
+    const { list, i } = photo; $('photoImg').src = list[i]; $('photoImg').alt = `Ảnh ${i + 1} của bài`;
+    $('photoCnt').textContent = list.length > 1 ? `${i + 1}/${list.length}` : '';
+    $('photoPrev').hidden = $('photoNext').hidden = list.length < 2; $('photoPrev').disabled = i <= 0; $('photoNext').disabled = i >= list.length - 1;
+  }
+  function turnPhoto(n) { const j = photo.i + n; if (j >= 0 && j < photo.list.length) { photo.i = j; paintPhoto(); } }
+
+  // Nhịp tin: mỗi cột là một ngày trong 30 ngày qua.
+  function renderPulse() {
+    const c = {}; state.items.forEach(it => { const k = dm(new Date(it.posted_at)); c[k] = (c[k] || 0) + 1; });
+    const max = Math.max(1, ...Object.values(c));
+    $('pulse').innerHTML = Array.from({ length: 30 }, (_, i) => {
+      const n = 29 - i, k = dm(new Date(Date.now() - n * 864e5)), v = c[k] || 0, on = n < state.range ? ' on' : '';
+      return v ? `<button type="button" class="${on}" data-jump="${k}" data-ago="${n}" aria-label="Ngày ${k}: ${v} tin"><i style="height:${Math.round(v / max * 100)}%"></i></button>` : `<span class="${on}"></span>`;
+    }).join('');
+    $('pulseInfo').textContent = '30 ngày';
+  }
+
   function renderAll() {
-    renderPrices(); renderSummary(); renderSources(); renderKinds(); renderPageSelect(); renderFeed(); renderPageList();
+    renderPrices(); renderSummary(); renderSources(); renderKinds(); renderPageSelect(); renderPulse(); renderFeed(); renderPageList();
   }
 
   // Số tin BTC 7 ngày của mỗi page, khớp theo khóa page (link viết hoa thường khác nhau vẫn là một page).
@@ -632,29 +874,32 @@
     const img = e.target;
     if (img.classList && img.classList.contains('th')) { img.remove(); return; }
     if (img.tagName === 'IMG' && img.classList.contains('logo') && img.dataset.letter) {
-      const d = document.createElement('div'); d.className = `av ${img.classList.contains('lg') ? 'lg' : ''}`; d.setAttribute('aria-hidden', 'true'); d.textContent = img.dataset.letter;
+      const d = document.createElement('div'); d.className = `av ${['lg', 'xs'].find(c => img.classList.contains(c)) || ''}`; d.setAttribute('aria-hidden', 'true'); d.textContent = img.dataset.letter;
       img.replaceWith(d);
     }
   }, true);
 
+  const pgv = { q: '', sort: 'btc' };
   function sortedPages() {
-    const counts = newsCounts();
-    return [...state.pages].sort((a, b) => (counts[keyOf(b.page_url)] || 0) - (counts[keyOf(a.page_url)] || 0) || (b.followers || 0) - (a.followers || 0));
+    const counts = newsCounts(), btc = p => counts[keyOf(p.page_url)] || 0;
+    const by = { btc: (a, b) => btc(b) - btc(a), fol: () => 0, day: (a, b) => (b.posts_per_day || 0) - (a.posts_per_day || 0) }[pgv.sort];
+    return [...state.pages].sort((a, b) => by(a, b) || (b.followers || 0) - (a.followers || 0));
   }
 
   function renderPageList() {
-    const counts = newsCounts(), pages = sortedPages();
+    const counts = newsCounts(), q = fold(nfc(pgv.q)), pages = sortedPages().filter(p => fold(nfc(nameOf(p))).includes(q));
+    const all = {}; state.items.forEach(it => { const k = keyOf(it.page_url); all[k] = (all[k] || 0) + 1; });
     $('drawerMeta').textContent = `${pages.length} page`;
     $('pageList').innerHTML = pages.map(p => {
-      const last = p.last_post_at ? `bài mới nhất ${ago(new Date(p.last_post_at))}` : 'chưa thấy bài trong 7 ngày';
+      const last = p.last_post_at ? `bài mới nhất ${ago(new Date(p.last_post_at))}` : '';
       const sub = [p.category_vi || p.category, cityVi(p.city), last].filter(Boolean).join(', ');
-      const intro = p.intro || p.why_vi;
+      const intro = noEmoji(p.intro || p.why_vi), n = all[keyOf(p.page_url)] || 0;
       return `<article class="pg">${avatar(nameOf(p), p.logo_url, 'lg')}
-        <div><h3>${esc(nameOf(p))}</h3><p class="sub">${esc(sub)}</p>
-        <dl><div><dt>Theo dõi</dt><dd>${p.followers ? nf(0, 0).format(p.followers) : '?'}</dd></div><div><dt>Bài mỗi ngày</dt><dd>${perDay(p) || '0'}</dd></div><div><dt>Tin BTC 7 ngày</dt><dd>${counts[keyOf(p.page_url)] || 0}</dd></div></dl>
+        <div><h3>${esc(nameOf(p))}${p.last_post_at ? '' : ' <span class="tag out">Im 7 ngày</span>'}</h3><p class="sub">${esc(sub)}</p>
+        <dl><div><dt>Theo dõi</dt><dd>${p.followers ? nf(0, 0).format(p.followers) : '?'}</dd></div><div><dt>Bài/ngày</dt><dd>${perDay(p) || '0'}</dd></div><div><dt>Tin 7 ngày</dt><dd>${counts[keyOf(p.page_url)] || 0}</dd></div></dl>
         ${intro ? `<p class="intro">${esc(intro)}</p>` : ''}
-        <div class="acts"><button class="btn sm" type="button" data-only="${esc(p.page_url)}" data-testid="page-news">Xem tin</button><a class="btn sm ghost" href="${esc(p.page_url)}" target="_blank" rel="noopener">Mở page</a></div></div></article>`;
-    }).join('');
+        <div class="acts">${n ? `<button class="btn sm" type="button" data-only="${esc(p.page_url)}" data-testid="page-news">Xem ${n} tin</button>` : ''}<a class="btn sm ghost" href="${esc(link(p.page_url))}" target="_blank" rel="noopener">Mở page</a></div></div></article>`;
+    }).join('') || '<div class="empty"><h3>Không có page nào khớp</h3></div>';
   }
 
   // Cột "Nguồn tin": bấm một page để chỉ xem tin của page đó, bấm lại để bỏ lọc.
@@ -666,14 +911,23 @@
     const pages = all.filter(p => c[keyOf(p.page_url)] || (state.page && keyOf(p.page_url) === keyOf(state.page))), rest = all.length - pages.length;
     $('srcSum').textContent = all.length ? `${all.length} page` : '';
     $('srcRow').innerHTML = `<button class="src" type="button" data-page="" aria-pressed="${!state.page}"><span class="n">Tất cả page</span><span class="c">${state.items.filter(inRange).length}</span></button>`
-      + pages.map(p => { const n = c[keyOf(p.page_url)] || 0; return `<button class="src${n ? '' : ' zero'}" type="button" data-page="${esc(p.page_url)}" title="${esc(nameOf(p))}" aria-pressed="${!!state.page && keyOf(state.page) === keyOf(p.page_url)}" data-testid="source-chip">${avatar(nameOf(p), p.logo_url)}<span class="n">${esc(nameOf(p))}</span><span class="c">${n}</span></button>`; }).join('')
+      + pages.map(p => { const n = c[keyOf(p.page_url)] || 0; return `<button class="src${n ? '' : ' zero'}" type="button" data-page="${esc(p.page_url)}" title="${esc(nameOf(p))}" aria-pressed="${!!state.page && keyOf(state.page) === keyOf(p.page_url)}" data-testid="source-chip">${avatar(nameOf(p), p.logo_url)}<span class="n">${esc(nameOf(p))}</span><span class="c">${n}</span>${state.page && keyOf(state.page) === keyOf(p.page_url) ? '<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>' : ''}</button>`; }).join('')
       + (rest ? `<button class="src" type="button" id="srcAll" aria-haspopup="dialog"><span class="n hint">${rest} page chưa có tin</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>` : '');
   }
 
   let toastT;
-  function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400); }
-  function banner(msg, action, isErr) {
-    $('bannerText').textContent = msg;
+  function toast(msg, act, fn) {
+    const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT);
+    if (act) { const b = document.createElement('button'); b.className = 'btn sm'; b.type = 'button'; b.textContent = act; b.onclick = () => { t.classList.remove('show'); fn(); }; t.append(b); }
+    toastT = setTimeout(() => t.classList.remove('show'), act ? 8000 : 2600);
+  }
+  async function copy(text, msg) {
+    try { await navigator.clipboard.writeText(text); toast(msg); }
+    catch { window.prompt('Chép nội dung này:', text); }
+  }
+  let bannerFn = null;
+  function banner(msg, action, isErr, fn) {
+    $('bannerText').textContent = msg; bannerFn = fn || null;
     $('banner').classList.toggle('err', !!isErr);
     $('banner').classList.toggle('show', !!msg);
     $('bannerBtn').textContent = action || '';
@@ -682,38 +936,49 @@
 
   // Bản lưu lần trước: mở trang là có tin ngay, tin mới thay vào khi tải xong.
   const cacheKey = 'radar-btc-cache';
-  const saveCache = data => { try { localStorage.setItem(cacheKey, JSON.stringify(data)); } catch { /* hết chỗ lưu: bỏ qua */ } };
-  function loadCache() { try { const c = JSON.parse(localStorage.getItem(cacheKey)); if (c && c.items) { Object.assign(state, c, { loaded: true }); renderAll(); } } catch { /* bản lưu hỏng: bỏ qua */ } }
+  function loadCache() { const c = store.get(cacheKey, null); if (c && Array.isArray(c.items) && Array.isArray(c.pages)) { apply(c, false); } }
+  let sig = '', unseen = 0;
+  const badge = () => { document.title = `${unseen ? `(${unseen}) ` : ''}${TITLE}`; };
+  function apply(d, save = true) {
+    const first = !state.loaded, s = JSON.stringify([d.items, d.pages]);
+    Object.assign(state, { items: d.items, prices: d.prices, stats: d.stats, pages: d.pages, at: d.at || Date.now(), loaded: true });
+    if (save) store.set(cacheKey, { items: d.items, prices: d.prices, stats: d.stats, pages: d.pages, at: state.at });
+    // Tin không đổi thì chỉ thay số, không vẽ lại danh sách đang đọc.
+    if (first || s !== sig) { sig = s; renderAll(); } else { renderPrices(); renderSummary(); }
+    if (state.want) {
+      const id = state.want;
+      if (reveal(id)) { state.want = ''; if (narrow.matches) openDrawer('reader'); }
+      else if (save) { state.want = ''; state.link = ''; saveUrl(); toast('Tin trong link không còn trong 30 ngày qua'); }
+    }
+  }
 
-  let busy = false, retryT = 0;
+  let busy = false, retryT = 0, fails = 0, loadedAt = 0;
   async function refresh(manual) {
     if (busy) return;
-    busy = true;
+    busy = true; clearTimeout(retryT);
     const b = $('refreshBtn');
     if (manual) { b.disabled = true; b.classList.add('spin'); }
     try {
-      const data = await load();
+      const data = await load(); loadedAt = Date.now(); fails = 0;
       const known = new Set(state.items.map(i => i.post_id));
       const fresh = state.loaded ? data.items.filter(i => !known.has(i.post_id)) : [];
+      if (fresh.length && document.hidden) { unseen = fresh.length; badge(); }
       if (fresh.length && !manual && window.scrollY > 300) {
-        // Đang đọc giữa trang: không đẩy card, chỉ báo.
-        state.pendingNew = data;
-        banner(`Có ${fresh.length} tin mới.`, 'Xem tin mới');
+        // Đang đọc giữa trang: không đẩy danh sách, chỉ báo.
+        banner(`Có ${fresh.length} tin mới.`, 'Xem tin mới', false, () => { apply(data); window.scrollTo({ top: 0, behavior: smooth() }); });
       } else {
-        Object.assign(state, { items: data.items, prices: data.prices, stats: data.stats, pages: data.pages, loaded: true });
-        saveCache(data);
-        banner('');
-        renderAll();
-        if (manual) toast(fresh.length ? `Có ${fresh.length} tin mới` : `Đã làm mới lúc ${hm(new Date())}. Chưa có tin mới.`);
+        apply(data); banner('');
+        if (manual) toast(fresh.length ? `Có ${fresh.length} tin mới` : 'Chưa có tin mới');
       }
     } catch (e) {
       if (!state.loaded) {
         $('feed').setAttribute('aria-busy', 'false');
-        $('feed').innerHTML = '<div class="empty"><h3>Không tải được tin</h3><p>Đang tự thử lại.</p></div>';
+        $('feed').innerHTML = '<div class="empty"><h3>Không tải được tin</h3></div>'; $('article').innerHTML = '';
       }
-      // Mạng chậm: giữ tin đang có và tự thử lại sau 5 giây.
-      banner(state.loaded ? 'Mạng chậm, đang hiện tin đã lưu. Tự thử lại.' : 'Mạng chậm. Tự thử lại sau 5 giây.', '', true);
-      clearTimeout(retryT); retryT = setTimeout(() => refresh(false), 5000);
+      // Mạng chậm: giữ tin đang có, thử lại thưa dần (5, 10, 20, 40, 60 giây).
+      const wait = Math.min(60, 5 * 2 ** fails++), why = navigator.onLine ? 'Mạng chậm' : 'Đang mất mạng';
+      banner(state.loaded ? `${why}, đang hiện tin lưu lúc ${hm(new Date(state.at))} ${dm(new Date(state.at))}.` : `${why}. Tự thử lại sau ${wait} giây.`, 'Thử ngay', true, () => refresh(true));
+      retryT = setTimeout(() => refresh(false), wait * 1000);
     } finally {
       busy = false;
       b.disabled = false; b.classList.remove('spin');
@@ -722,61 +987,147 @@
 
   // events
   $('refreshBtn').addEventListener('click', () => refresh(true));
-  $('bannerBtn').addEventListener('click', () => {
-    if (state.pendingNew && state.pendingNew.items) {
-      const d = state.pendingNew; state.pendingNew = [];
-      Object.assign(state, { items: d.items, prices: d.prices, stats: d.stats, pages: d.pages });
-      renderAll();
-    }
-    banner('');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+  $('bannerBtn').addEventListener('click', () => { const f = bannerFn; banner(''); f && f(); });
+  const redraw = () => { saveUrl(); renderKinds(); renderSummary(); renderFeed(); };
   $('kinds').addEventListener('click', e => {
     const k = e.target.closest('[data-kind]'); if (!k) return;
-    state.kind = k.dataset.kind; saveUrl(); renderKinds(); renderSummary(); renderFeed();
+    state.kind = state.kind === k.dataset.kind ? '' : k.dataset.kind; redraw();
     document.querySelector('#kinds [aria-pressed="true"]')?.focus();
   });
+  function setView(v) { state.view = v; kept.clear(); redraw(); }
+  $('views').addEventListener('click', e => {
+    const v = e.target.closest('[data-view]'); if (!v) return;
+    setView(v.dataset.view); document.querySelector('#views [aria-pressed="true"]')?.focus();
+  });
+  // Mũi tên trái phải trong một dãy nút.
+  document.addEventListener('keydown', e => {
+    const g = e.target.closest && e.target.closest('.seg, .pulse'); if (!g || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    const l = [...g.querySelectorAll('button:not([disabled])')], b = l[l.indexOf(document.activeElement) + (e.key === 'ArrowRight' ? 1 : -1)];
+    if (b) { e.preventDefault(); b.focus(); }
+  });
   let qT;
-  $('q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { state.q = e.target.value.trim(); saveUrl(); renderKinds(); renderSummary(); renderFeed(); }, 180); });
-  function setPage(u) { state.page = u; saveUrl(); renderSources(); renderKinds(); renderPageSelect(); renderSummary(); renderFeed(); }
-  function setRange(n) { state.range = n; saveUrl(); renderAll(); }
+  function setQ(v) { clearTimeout(qT); state.q = v.trim(); $('qClear').hidden = !v; redraw(); }
+  $('q').addEventListener('input', e => { $('qClear').hidden = !e.target.value; clearTimeout(qT); qT = setTimeout(() => setQ(e.target.value), 180); });
+  $('q').addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.stopPropagation(); if (e.target.value) { e.target.value = ''; setQ(''); } else e.target.blur(); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); document.querySelector('#feed .item[aria-current="true"]')?.focus(); }
+  });
+  $('qClear').addEventListener('click', () => { $('q').value = ''; setQ(''); $('q').focus(); });
+  $('qClear').hidden = !state.q;
+  function clearAll() { Object.assign(state, { kind: '', page: '', q: '' }); $('q').value = ''; $('qClear').hidden = true; saveUrl(); renderAll(); }
+  $('clearTop').addEventListener('click', () => { clearAll(); $('q').focus({ preventScroll: true }); });
+  function setPage(u) { state.page = u; if (state.view === 'saved') state.view = ''; saveUrl(); renderSources(); renderKinds(); renderPageSelect(); renderSummary(); renderFeed(); }
+  function setRange(n) { state.range = n; if (state.view === 'saved') state.view = ''; saveUrl(); renderAll(); }
   $('pageSel').addEventListener('change', e => setPage(e.target.value));
   $('range').addEventListener('click', e => { const b = e.target.closest('[data-range]'); if (b) setRange(Number(b.dataset.range)); });
   $('srcRow').addEventListener('click', e => {
     if (e.target.closest('#srcAll')) { openDrawer('drawer'); return; }
     const c = e.target.closest('[data-page]'); if (!c) return;
     setPage(state.page && keyOf(state.page) === keyOf(c.dataset.page) ? '' : c.dataset.page);
-    document.querySelector('#srcRow [aria-pressed="true"]').focus({ preventScroll: true });
+    document.querySelector('#srcRow [aria-pressed="true"]')?.focus({ preventScroll: true });
   });
+  $('pulse').addEventListener('click', e => {
+    const b = e.target.closest('[data-jump]'); if (!b) return;
+    const need = Number(b.dataset.ago), k = b.dataset.jump;
+    Object.assign(state, { kind: '', page: '', q: '', view: '' }); $('q').value = ''; $('qClear').hidden = true;
+    if (need >= state.range - 1) state.range = need < 2 ? 3 : need < 6 ? 7 : 30;
+    const it = state.items.find(x => dm(new Date(x.posted_at)) === k && inRange(x)); if (it) state.sel = it.post_id;
+    renderAll(); if (it) select(it.post_id);
+    document.querySelector(`#feed [data-day="${k}"]`)?.scrollIntoView({ block: 'start', behavior: smooth() });
+  });
+  const tell = e => { const b = e.target.closest('[data-jump]'); $('pulseInfo').textContent = b ? b.getAttribute('aria-label').replace('Ngày ', '') : '30 ngày'; };
+  ['mouseover', 'focusin'].forEach(t => $('pulse').addEventListener(t, tell));
+  ['mouseleave', 'focusout'].forEach(t => $('pulse').addEventListener(t, () => { $('pulseInfo').textContent = '30 ngày'; }));
   $('pageList').addEventListener('click', e => {
     const b = e.target.closest('[data-only]'); if (!b) return;
-    closeDrawer(); setPage(b.dataset.only);
+    closeDrawer();
+    // Page chỉ có tin cũ: tự nới khoảng thời gian để không ra danh sách trống.
+    if (!state.items.some(it => inRange(it) && keyOf(it.page_url) === keyOf(b.dataset.only))) state.range = 30;
+    Object.assign(state, { kind: '', q: '', view: '' }); $('q').value = ''; $('qClear').hidden = true; state.page = b.dataset.only; saveUrl(); renderAll();
   });
+  $('pgQ').addEventListener('input', e => { pgv.q = e.target.value.trim(); renderPageList(); });
+  $('pgSort').addEventListener('change', e => { pgv.sort = e.target.value; renderPageList(); });
   $('feed').addEventListener('click', e => {
-    if (e.target.closest('#clearBtn')) { Object.assign(state, { kind: '', page: '', q: '' }); $('q').value = ''; saveUrl(); renderAll(); return; }
+    if (e.target.closest('#clearBtn')) { clearAll(); return; }
+    if (e.target.closest('#allBtn')) { setView(''); return; }
     if (e.target.closest('#moreBtn')) { setRange(30); return; }
     const it = e.target.closest('.item'); if (!it) return;
     select(it.dataset.id);
     if (narrow.matches) openDrawer('reader');
   });
-  // Mũi tên lên xuống: chuyển tin mà không rời danh sách.
+  // Mũi tên lên xuống, Home, End: chuyển tin mà không rời danh sách.
   $('feed').addEventListener('keydown', e => {
-    if (!e.target.closest('.item') || !['ArrowDown', 'ArrowUp'].includes(e.key)) return;
-    e.preventDefault(); step(e.key === 'ArrowDown' ? 1 : -1, true);
+    if (!e.target.closest('.item')) return;
+    const l = visible(), go = { ArrowDown: () => step(1, true), ArrowUp: () => step(-1, true), Home: () => select(l[0].post_id, true), End: () => select(l[l.length - 1].post_id, true) }[e.key];
+    if (go) { e.preventDefault(); go(); }
   });
   $('prevBtn').addEventListener('click', () => step(-1));
   $('nextBtn').addEventListener('click', () => step(1));
   $('readerClose').addEventListener('click', () => closeDrawer());
-  $('readerFoot').addEventListener('click', async e => {
-    const c = e.target.closest('[data-copy]'); if (!c) return;
-    try { await navigator.clipboard.writeText(c.dataset.copy); toast('Đã chép link bài'); }
-    catch { window.prompt('Chép link này:', c.dataset.copy); }
+  $('readAll').addEventListener('click', () => {
+    const ids = state.items.filter(it => inRange(it) && !read.has(it.post_id)).map(it => it.post_id);
+    markRead(ids); kept.clear(); renderKinds(); renderSummary(); renderFeed();
+    toast(`Đã đánh dấu đọc ${ids.length} tin`, 'Hoàn tác', () => { ids.forEach(i => read.delete(i)); store.set('radar-btc-read', [...read]); renderKinds(); renderSummary(); renderFeed(); });
+  });
+  $('digest').addEventListener('click', () => {
+    const l = visible();
+    copy(`${$('title').textContent}\n\n${l.map((it, i) => `${i + 1}. ${asText(it)}`).join('\n\n')}`, `Đã chép bản tin ${l.length} tin`);
+  });
+  function toggleSave() {
+    const it = current(); if (!it) return;
+    const had = saved.has(it.post_id);
+    if (had) saved.delete(it.post_id); else saved.set(it.post_id, it);
+    store.set('radar-btc-saved', [...saved.values()].slice(-200));
+    readerId = null; renderKinds(); renderSummary(); renderFeed();
+    $('readerFoot').querySelector('[data-save]')?.focus({ preventScroll: true });
+    toast(had ? 'Đã bỏ lưu' : 'Đã lưu tin');
+  }
+  $('readerFoot').addEventListener('click', e => {
+    const it = current(); if (!it) return;
+    if (e.target.closest('[data-copy]')) copy(asText(it), 'Đã chép tiêu đề và link');
+    if (e.target.closest('[data-share]')) navigator.share({ title: headOf(it), url: it.post_url }).catch(() => {});
+    if (e.target.closest('[data-save]')) toggleSave();
+    if (e.target.closest('.primary')) { markRead([it.post_id]); paintRow(it.post_id); renderKinds(); }
+  });
+  $('article').addEventListener('click', e => { const r = e.target.closest('[data-rel]'); if (r) reveal(r.dataset.rel); });
+  // Điện thoại: vuốt ngang phần chữ để sang tin khác.
+  let tx = 0, ty = 0;
+  $('article').addEventListener('touchstart', e => { tx = e.target.closest('.art') ? e.touches[0].clientX : 0; ty = e.touches[0].clientY; }, { passive: true });
+  $('article').addEventListener('touchend', e => {
+    if (!tx || !narrow.matches) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 40) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  // Cỡ chữ bài đọc, nhớ cho lần sau.
+  function setBig(on) { document.documentElement.classList.toggle('big', on); $('sizeBtn').setAttribute('aria-pressed', String(on)); store.set('radar-btc-big', on); }
+  $('sizeBtn').addEventListener('click', () => setBig($('sizeBtn').getAttribute('aria-pressed') !== 'true'));
+  setBig(store.get('radar-btc-big', false));
+  $('photoPrev').addEventListener('click', () => turnPhoto(-1));
+  $('photoNext').addEventListener('click', () => turnPhoto(1));
+  $('photo').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') turnPhoto(-1); if (e.key === 'ArrowRight') turnPhoto(1); });
+  document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }));
+  $('keysBtn').addEventListener('click', () => $('keys').showModal());
+  // Tải danh sách đang xem thành file bảng tính.
+  $('csvBtn').addEventListener('click', () => {
+    const c = v => { v = String(v ?? '').replace(/"/g, '""'); return `"${/^[=+\-@]/.test(v) ? `'${v}` : v}"`; };
+    const rows = visible().map(it => { const d = new Date(it.posted_at); return [`${dm(d)}/${new Intl.DateTimeFormat('en', { timeZone: TZ, year: 'numeric' }).format(d)} ${hm(d)}`, kindOf(it), headOf(it), it.page_name, it.post_url].map(c).join(','); });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([`\ufeff"Thời gian","Loại","Tiêu đề","Page","Link"\r\n${rows.join('\r\n')}`], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'radar-tin-btc.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  // Phím tắt toàn trang.
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || (openId && openId !== 'reader') || e.target.closest('input, select, textarea')) return;
+    const it = current();
+    const go = { '/': () => $('q').focus(), j: () => step(1), k: () => step(-1), s: toggleSave, r: () => refresh(true), '?': () => $('keys').showModal(),
+      o: () => it && window.open(link(it.post_url), '_blank', 'noopener'), c: () => it && copy(asText(it), 'Đã chép tiêu đề và link') }[e.key];
+    if (go) { e.preventDefault(); go(); }
   });
 
   // Màn hình hẹp: bài đang đọc mở thành một lớp riêng.
   const narrow = matchMedia('(max-width:860px)');
+
   function syncReader() {
-    if (openId === 'reader') closeDrawer();
+    if (openId === 'reader') closeDrawer(true), $('scrim').classList.remove('show'), document.body.style.overflow = '';
     const r = $('reader');
     if (narrow.matches) { r.setAttribute('role', 'dialog'); r.setAttribute('aria-modal', 'true'); r.setAttribute('aria-hidden', 'true'); r.setAttribute('inert', ''); }
     else ['role', 'aria-modal', 'aria-hidden', 'inert'].forEach(a => r.removeAttribute(a));
@@ -784,31 +1135,46 @@
 
   // Khung trượt bên phải: danh sách page và cài đặt.
   let lastFocus = null, openedAt = 0, openId = null;
+  // Khi một lớp đang mở, phần còn lại của trang không nhận phím Tab.
+  function backdrop(layer) {
+    document.querySelectorAll('[data-bg]').forEach(x => { x.removeAttribute('inert'); x.removeAttribute('data-bg'); });
+    for (let n = layer; n && n !== document.body; n = n.parentElement)
+      for (const s of n.parentElement.children) if (s !== n && !s.hasAttribute('inert') && !['SCRIPT', 'DIALOG'].includes(s.tagName) && !['scrim', 'toast'].includes(s.id)) { s.setAttribute('inert', ''); s.setAttribute('data-bg', ''); }
+  }
   function openDrawer(id, focusEl) {
     if (openId === id) return;
     if (openId) closeDrawer(true);
     else lastFocus = document.activeElement;
     openedAt = Date.now(); openId = id;
-    const d = $(id); d.removeAttribute('inert'); d.setAttribute('aria-hidden', 'false');
-    d.classList.add('show'); $('scrim').classList.add('show'); document.body.style.overflow = 'hidden';
+    const d = $(id); d.removeAttribute('inert'); d.setAttribute('aria-hidden', 'false'); backdrop(d);
+    d.classList.add('show'); if (id !== 'reader') $('scrim').classList.add('show'); document.body.style.overflow = 'hidden';
+    // Điện thoại: nút Quay lại đóng lớp đang mở, không rời trang.
+    if (narrow.matches && !(history.state && history.state.layer)) history.pushState({ layer: 1 }, '', location.href);
     setTimeout(() => (focusEl ? focusEl() : d.querySelector('.hd .ico:last-child')).focus(), 50);
   }
   function closeDrawer(keepFocus) {
     if (!openId) return;
     const d = $(openId); openId = null;
-    d.classList.remove('show'); d.setAttribute('aria-hidden', 'true'); d.setAttribute('inert', '');
+    d.classList.remove('show'); d.setAttribute('aria-hidden', 'true'); d.setAttribute('inert', ''); backdrop(null);
     if (keepFocus === true) return;
     $('scrim').classList.remove('show'); document.body.style.overflow = '';
-    if (location.hash === '#cai-dat') history.replaceState(null, '', location.pathname + location.search);
-    lastFocus && lastFocus.focus();
+    if (location.hash === '#cai-dat') history.replaceState(history.state, '', location.pathname + location.search);
+    if (history.state && history.state.layer) history.back();
+    if (lastFocus) { const t = lastFocus.isConnected ? lastFocus : document.querySelector('#feed .item[aria-current="true"]'); t && t.focus({ preventScroll: true }); }
   }
+  window.addEventListener('popstate', () => {
+    document.querySelectorAll('dialog[open]').forEach(d => d.close());
+    if (history.state && history.state.layer) { if (!openId) history.replaceState(null, '', location.href); return; }
+    closeDrawer(); saveUrl();
+  });
+
   $('pagesBtn').addEventListener('click', () => openDrawer('drawer'));
   syncReader(); narrow.addEventListener('change', syncReader);
   $('drawerClose').addEventListener('click', closeDrawer);
   $('setClose').addEventListener('click', closeDrawer);
   // Bấm nhanh 2 lần nút mở: cú bấm thứ 2 rơi vào nền mờ, không được đóng khung ngay.
   $('scrim').addEventListener('click', () => { if (Date.now() - openedAt > 400) closeDrawer(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) closeDrawer(); });
 
   // ---------- Cài đặt: bản demo mở cho mọi người, không cần mã. Máy chủ giới hạn 40 page và 5 lần tìm AI mỗi 24 giờ. ----------
   const ADMIN = `${SB}/functions/v1/admin`;
@@ -826,7 +1192,7 @@
 
   function openSettings() {
     openDrawer('setDrawer', () => $('setClose'));
-    if (location.hash !== '#cai-dat') history.replaceState(null, '', '#cai-dat');
+    if (location.hash !== '#cai-dat') history.replaceState(history.state, '', '#cai-dat');
     loadAdmin();
   }
   $('setBtn').addEventListener('click', openSettings);
@@ -834,8 +1200,11 @@
 
   async function loadAdmin() {
     try { show(await admin('list')); }
-    catch (e) { if (!adm.data) $('admTop').textContent = 'Chưa tải được danh sách page.'; $('admNotice').textContent = e.message; }
+    catch (e) { if (!adm.data) $('admTop').textContent = 'Chưa tải được danh sách page.'; $('admNotice').textContent = e.message; $('admRetry').hidden = false; }
   }
+  $('admRetry').addEventListener('click', () => { $('admRetry').hidden = true; $('admNotice').textContent = ''; $('admTop').textContent = 'Đang tải danh sách page…'; loadAdmin(); });
+  function filterOn() { const q = fold(nfc($('onQ').value.trim())); document.querySelectorAll('#onList .prow').forEach(r => { r.hidden = !fold(nfc(r.querySelector('h3').textContent)).includes(q); }); }
+  $('onQ').addEventListener('input', filterOn);
 
 
   const nextScan = () => { const n = new Date(); n.setMinutes(0, 0, 0); n.setHours(n.getHours() + 1); return hm(n); };
@@ -844,6 +1213,7 @@
   function show(d) {
     adm.data = d;
     const on = d.pages.filter(p => p.active), off = d.pages.filter(p => !p.active);
+    $('admRetry').hidden = true; $('admBar').hidden = false; $('admBar').firstElementChild.style.width = `${Math.min(100, on.length / d.limits.maxActive * 100)}%`;
     $('admTop').innerHTML = `Chủ đề: <b>Bitcoin (BTC)</b>. Đang theo dõi <b>${on.length}</b> trên tối đa ${d.limits.maxActive} page. Thay đổi có hiệu lực từ lần quét lúc <b>${nextScan()}</b>.`;
     // Chỉ APIFY_TOKEN là bắt buộc (actor quét và lọc bài). OPENAI_API_KEY chỉ để dịch lý do chọn page sang tiếng Việt.
     $('admNotice').textContent = !d.ready.apify
@@ -862,6 +1232,7 @@
     const sortOn = [...on].sort((a, b) => (counts[keyOf(b.page_url)] || 0) - (counts[keyOf(a.page_url)] || 0) || nameOf(a).localeCompare(nameOf(b), 'vi'));
     $('onTitle').textContent = `Page đang theo dõi (${on.length})`;
     $('onList').innerHTML = sortOn.map(p => row(p, `<button class="btn sm" type="button" data-act="remove" data-url="${esc(p.page_url)}" data-testid="remove-page">Ngừng theo dõi</button>`)).join('');
+    filterOn();
     $('offSec').hidden = !off.length;
     $('offTitle').textContent = `Đã ngừng theo dõi (${off.length})`;
     $('offList').innerHTML = off.map(p => row(p, `<button class="btn sm" type="button" data-act="restore" data-url="${esc(p.page_url)}" data-testid="restore-page">Theo dõi lại</button>`)).join('');
@@ -899,28 +1270,41 @@
 
   // Sau mỗi thay đổi: tải lại tin và danh sách page công khai (tin của page đã ngừng bị ẩn).
   async function reloadPublic() {
-    try { const data = await load(); Object.assign(state, { items: data.items, prices: data.prices, stats: data.stats, pages: data.pages, loaded: true }); renderAll(); } catch { /* lần tự làm mới sau sẽ thử lại */ }
+    try { apply(await load()); } catch { /* lần tự làm mới sau sẽ thử lại */ }
   }
 
   $('setBody').addEventListener('click', async e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const act = b.dataset.act;
-    const label = b.textContent;
+    // Ngừng theo dõi đổi danh sách thật của mọi người: phải bấm hai lần.
+    if (act === 'remove' && !b.dataset.sure) {
+      b.dataset.sure = '1'; b.textContent = 'Chắc chắn ngừng?'; b.classList.add('ask');
+      setTimeout(() => { if (b.isConnected && !b.disabled) { delete b.dataset.sure; b.textContent = 'Ngừng theo dõi'; b.classList.remove('ask'); } }, 4000);
+      return;
+    }
+    const label = act === 'remove' ? 'Ngừng theo dõi' : b.textContent;
     b.closest('.ra').querySelectorAll('button').forEach(x => { x.disabled = true; });
     b.textContent = 'Đang lưu…';
     try {
       const d = await admin(act, { page_url: b.dataset.url, job_id: b.dataset.job ? Number(b.dataset.job) : undefined });
-      show(d); toast(d.message || 'Đã lưu');
+      show(d);
+      if (act === 'remove') toast('Đã ngừng theo dõi', 'Hoàn tác', () => admin('restore', { page_url: b.dataset.url }).then(x => { show(x); toast('Đã theo dõi lại'); reloadPublic(); }).catch(x => toast(x.message)));
+      else toast(d.message || 'Đã lưu');
       reloadPublic();
     } catch (err) {
       toast(err.message);
-      if (b.isConnected) { b.textContent = label; b.closest('.ra').querySelectorAll('button').forEach(x => { x.disabled = false; }); }
+      if (b.isConnected) { delete b.dataset.sure; b.classList.remove('ask'); b.textContent = label; b.closest('.ra').querySelectorAll('button').forEach(x => { x.disabled = false; }); }
     }
   });
 
   $('addForm').addEventListener('submit', async e => {
     e.preventDefault();
-    const url = $('addIn').value.trim(); if (!url) return;
+    let url = $('addIn').value.trim(); if (!url) return;
+    if (!/^https?:/i.test(url)) url = `https://${url}`;
+    const no = m => { $('addMsg').className = 'msg err'; $('addMsg').textContent = m; $('addIn').focus(); };
+    if (!/^https?:\/\/([a-z0-9-]+\.)?(facebook|fb)\.com\/[^\s/]+/i.test(url)) return no('Cần link page Facebook, dạng facebook.com/tenpage.');
+    const dup = (adm.data ? adm.data.pages.filter(p => p.active) : state.pages).find(p => keyOf(p.page_url) === keyOf(url));
+    if (dup) return no(`Đang theo dõi ${nameOf(dup)} rồi.`);
     const b = $('addBtn'); b.disabled = true; b.textContent = 'Đang thêm…';
     $('addMsg').className = 'msg'; $('addMsg').textContent = '';
     try {
@@ -947,10 +1331,16 @@
   if (location.hash === '#cai-dat') setTimeout(openSettings, 0);
   window.addEventListener('hashchange', () => { if (location.hash === '#cai-dat') openSettings(); });
 
-  // Tự làm mới: 5 phút một lần khi tab đang mở, và ngay khi quay lại tab.
-  setInterval(() => { if (!document.hidden) refresh(false); }, AUTO_MS);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && state.loaded) refresh(false); });
-  window.addEventListener('pagehide', () => localStorage.setItem(seenKey, String(Date.now())));
+  // Tự làm mới: 5 phút một lần, ngay sau giờ quét, khi quay lại tab và khi có mạng lại.
+  setInterval(() => refresh(false), AUTO_MS);
+  setInterval(() => {
+    if (!state.loaded) return;
+    renderSync(); const it = current(), a = document.querySelector('.ago'); if (it && a) a.textContent = ago(new Date(it.posted_at));
+    if (new Date().getMinutes() === 2) refresh(false);
+  }, 60000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) return; unseen = 0; badge(); if (state.loaded && Date.now() - loadedAt > 60000) refresh(false); });
+  window.addEventListener('online', () => refresh(false));
+  window.addEventListener('pagehide', () => store.set(seenKey, Date.now()));
 
   renderSummary();
   loadCache();

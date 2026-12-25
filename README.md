@@ -42,3 +42,4 @@ Tạo branch, sửa `radar/index.html`, mở pull request. Chủ dự án duyệ
 - Chữ máy dùng JetBrains Mono thay Commit Mono, vì Commit Mono thiếu dấu tiếng Việt. Font và logo nằm trong `radar/fonts/`, `radar/img/`.
 - Trang lưu tin lần trước trong trình duyệt để mở là có tin, và tự thử lại khi mạng chậm.
 - Xem thử: `cd radar && python3 -m http.server 8123`, rồi mở http://localhost:8123
+- Danh sách 100 cải tiến giao diện: [CAI-TIEN.md](radar/CAI-TIEN.md).
