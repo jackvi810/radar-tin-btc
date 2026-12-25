@@ -354,7 +354,7 @@
   <div class="wrap">
     <span class="lockup"><img class="mx" src="img/mexc-foundation.webp" alt="MEXC Foundation"><i></i><img class="na" src="img/nghien-ai.svg" alt="Nghiên AI"></span>
     <button class="btn ghost" id="pagesBtn" type="button" aria-haspopup="dialog" data-testid="open-pages">Nguồn</button>
-    <button class="btn ghost" id="setBtn" type="button" aria-haspopup="dialog" data-testid="open-settings">Cài đặt</button>
+    <button class="btn ghost" id="setBtn" type="button" hidden aria-haspopup="dialog" data-testid="open-settings">Cài đặt</button>
   </div>
 </header>
 
@@ -525,6 +525,8 @@
   const SB = 'https://xhirsfejbfnailgaugxi.supabase.co';
   // Key công khai (publishable): làm ra để nằm trên trình duyệt. RLS chỉ cho đọc tin đã giữ, giá, page và số liệu.
   const KEY = 'sb_publishable_1BYYPIo0cweqSH0dgKuzAA_MAPe-35Q';
+  // false: ẩn mục Cài đặt (nút Thêm, Ngừng theo dõi), vì hai nút đó sửa danh sách page thật dùng chung. Đổi thành true để hiện lại.
+  const EDIT = false;
   const AUTO_MS = 5 * 60 * 1000;
   const TZ = 'Asia/Ho_Chi_Minh';
   const KINDS = [['tin', 'Tin'], ['sự kiện', 'Sự kiện'], ['dự án', 'Dự án'], ['giá', 'Giá']];
@@ -1191,10 +1193,12 @@
   }
 
   function openSettings() {
+    if (!EDIT) return;
     openDrawer('setDrawer', () => $('setClose'));
     if (location.hash !== '#cai-dat') history.replaceState(history.state, '', '#cai-dat');
     loadAdmin();
   }
+  $('setBtn').hidden = $('manageBtn').hidden = !EDIT;
   $('setBtn').addEventListener('click', openSettings);
   $('manageBtn').addEventListener('click', openSettings);
 
@@ -1328,6 +1332,7 @@
     }
   });
 
+  if (!EDIT) $('setDrawer').remove();
   if (location.hash === '#cai-dat') setTimeout(openSettings, 0);
   window.addEventListener('hashchange', () => { if (location.hash === '#cai-dat') openSettings(); });
 
