@@ -35,3 +35,10 @@ Mở http://localhost:8000. Trang hiện tin thật.
 ## Gửi bản sửa
 
 Tạo branch, sửa `radar/index.html`, mở pull request. Chủ dự án duyệt rồi đẩy lên Cloudflare Pages.
+
+## Giao diện Sodium (nhánh `ui-sodium`)
+
+- Giao diện trong `radar/` dựng lại theo design system [Sodium](https://design.how/systems/sodium). Phần `supabase-news/` giữ nguyên.
+- Chữ máy dùng JetBrains Mono thay Commit Mono, vì Commit Mono thiếu dấu tiếng Việt. Font và logo nằm trong `radar/fonts/`, `radar/img/`.
+- Trang lưu tin lần trước trong trình duyệt để mở là có tin, và tự thử lại khi mạng chậm.
+- Xem thử: `cd radar && python3 -m http.server 8123`, rồi mở http://localhost:8123
